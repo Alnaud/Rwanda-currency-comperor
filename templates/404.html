@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Rwanda Currency Dashboard{% endblock %}</title>
+  <link rel="icon" href="{{ url_for('static', filename='assets/favicon.svg') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <header>
+    <h1>Rwanda Currency Dashboard</h1>
+    <p>Live exchange rates. <a href="/">Home</a> | <a href="/credits">Credits</a></p>
+  </header>
+
+  <main>
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>Built by YOUR NAME. Data from ExchangeRate-API.</footer>
+</body>
+</html>

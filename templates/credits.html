@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Credits{% endblock %}
+
+{% block content %}
+  <div class="card">
+    <h2>Credits</h2>
+    <ul>
+      <li><a href="https://www.exchangerate-api.com">ExchangeRate-API</a> for the live exchange rate data</li>
+      <li><a href="https://flask.palletsprojects.com">Flask</a> for the web framework</li>
+      <li><a href="https://requests.readthedocs.io">Requests</a> for calling the API</li>
+      <li>python-dotenv for reading the secret key from .env</li>
+      <li>Gunicorn, Nginx and HAProxy for running and balancing the servers</li>
+    </ul>
+    <p><a href="/">Back to the dashboard</a></p>
+  </div>
+{% endblock %}

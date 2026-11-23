@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+  {% if error %}
+    <div class="card error">{{ error }}</div>
+  {% endif %}
+
+  <div class="card">
+    <h2>Converter</h2>
+    <form method="get">
+      <input type="number" name="amount" value="{{ amount }}" min="0" step="any">
+      <select name="from_cur">
+        {% for code, name in names.items() %}
+          <option value="{{ code }}" {% if code == from_cur %}selected{% endif %}>{{ code }} - {{ name }}</option>
+        {% endfor %}
+      </select>
+      to
+      <select name="to_cur">
+        {% for code, name in names.items() %}
+          <option value="{{ code }}" {% if code == to_cur %}selected{% endif %}>{{ code }} - {{ name }}</option>
+        {% endfor %}
+      </select>
+      <input type="hidden" name="base" value="{{ base }}">
+      <button type="submit">Convert</button>
+    </form>
+    {% if converted %}
+      <p class="result">{{ converted }}</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h2>Rates table</h2>
+    <form method="get">
+      <select name="base">
+        {% for code, name in names.items() %}
+          <option value="{{ code }}" {% if code == base %}selected{% endif %}>{{ code }} - {{ name }}</option>
+        {% endfor %}
+      </select>
+      <input type="search" name="search" placeholder="Search code or name" value="{{ search }}">
+      <select name="filter">
+        <option value="all" {% if filter_by == 'all' %}selected{% endif %}>All currencies</option>
+        <option value="major" {% if filter_by == 'major' %}selected{% endif %}>Major currencies</option>
+        <option value="africa" {% if filter_by == 'africa' %}selected{% endif %}>African currencies</option>
+      </select>
+      <select name="sort">
+        <option value="code" {% if sort_by == 'code' %}selected{% endif %}>Sort: Code</option>
+        <option value="name" {% if sort_by == 'name' %}selected{% endif %}>Sort: Name</option>
+        <option value="rate_low" {% if sort_by == 'rate_low' %}selected{% endif %}>Sort: Rate low to high</option>
+        <option value="rate_high" {% if sort_by == 'rate_high' %}selected{% endif %}>Sort: Rate high to low</option>
+      </select>
+      <button type="submit">Apply</button>
+    </form>
+
+    {% if updated %}<p>Last updated: {{ updated }}</p>{% endif %}
+
+    <table>
+      <tr><th>Code</th><th>Name</th><th>1 {{ base }} =</th></tr>
+      {% for r in rows %}
+        <tr>
+          <td>{{ r.code }}</td>
+          <td>{{ r.name }}</td>
+          <td>{{ "{:,.4f}".format(r.rate) }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="3">No currencies match your search.</td></tr>
+      {% endfor %}
+    </table>
+  </div>
+{% endblock %}
